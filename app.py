@@ -4,10 +4,11 @@ Consolidates chatbot, configuration, and email services into a unified backend.
 """
 import os
 import logging
-from flask import Flask, jsonify
-from flask_cors import CORS
+# FIX: Added 'request' to the import list to resolve NameError in legacy_chat route.
+from flask import Flask, jsonify, CORS, request
 import sys
 import os
+
 # Ensure we can import from blueprints and services
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from blueprints.chatbot_bp import chatbot_bp
@@ -42,7 +43,8 @@ def create_app():
             return '', 200
         from services.groq_service import groq_service
         try:
-            data = request.get_json(force=True)
+            # Force=True allows application/json content type even without explicit header
+            data = request.get_json(force=True) 
             message = data.get('message')
             if not message:
                 return jsonify({'error': 'no message provided'}), 400
@@ -149,4 +151,3 @@ if __name__ == '__main__':
     port = int(os.getenv('PORT', 8080))
     logger.info(f"Starting Healix Backend on port {port}")
     app.run(host='0.0.0.0', port=port, debug=False)
-
