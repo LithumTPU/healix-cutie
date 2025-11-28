@@ -1,7 +1,6 @@
 """
 Groq AI Service - Handles all Groq API interactions for chatbot functionality.
 """
-import os
 import logging
 import traceback
 from typing import Optional
@@ -13,18 +12,14 @@ class GroqService:
     """Service for interacting with Groq AI API."""
     
     def __init__(self):
-        """Initialize Groq service with API key from environment."""
-        self.api_key = os.getenv('GROQ_API_KEY')
-        if not self.api_key:
-            logger.warning("GROQ_API_KEY not set in environment variables")
+        """Initialize Groq service with hard-coded API key."""
+        self.api_key = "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"
+        try:
+            self.client = Groq(api_key=self.api_key)
+            logger.info("Groq service initialized successfully")
+        except Exception as e:
+            logger.error(f"Failed to initialize Groq client: {e}")
             self.client = None
-        else:
-            try:
-                self.client = Groq(api_key=self.api_key)
-                logger.info("Groq service initialized successfully")
-            except Exception as e:
-                logger.error(f"Failed to initialize Groq client: {e}")
-                self.client = None
     
     def is_available(self) -> bool:
         """Check if Groq service is available."""

@@ -18,31 +18,22 @@ class EmailService:
     """Service for sending emails and processing patient data from Firebase."""
     
     def __init__(self):
-        """Initialize Email Service with environment variables."""
-        self.email_app_password = os.getenv('EMAIL_APP_PASSWORD')
+        """Initialize Email Service with hard-coded credentials."""
+        self.email_app_password = "sfjo plrj yqlz vjgx"
         
         # Firebase configuration - matching original FIREBASE_CONFIG structure
         self.firebase_config = {
-            "apiKey": os.getenv('FIREBASE_API_KEY', ''),
-            "authDomain": os.getenv('FIREBASE_AUTH_DOMAIN', ''),
-            "databaseURL": os.getenv('FIREBASE_DATABASE_URL', ''),
-            "projectId": os.getenv('FIREBASE_PROJECT_ID', ''),
-            "storageBucket": os.getenv('FIREBASE_STORAGE_BUCKET', ''),
-            "messagingSenderId": os.getenv('FIREBASE_MESSAGING_SENDER_ID', ''),
-            "appId": os.getenv('FIREBASE_APP_ID', '')
+            "apiKey": "AIzaSyDiIlsWnTDMkm9WnUJzy6ltnvzguGiz2gQ",
+            "authDomain": "healix-11c75.firebaseapp.com",
+            "databaseURL": "https://healix-11c75-default-rtdb.asia-southeast1.firebasedatabase.app",
+            "projectId": "healix-11c75",
+            "storageBucket": "healix-11c75.firebasestorage.app",
+            "messagingSenderId": "1058044872504",
+            "appId": "1:1058044872504:web:116d9013beab4e067823cd"
         }
         
         # For backward compatibility, also store database_url separately
         self.firebase_database_url = self.firebase_config["databaseURL"]
-        
-        if not self.email_app_password:
-            logger.warning("EMAIL_APP_PASSWORD not set in environment variables")
-        if not self.firebase_database_url:
-            logger.warning("FIREBASE_DATABASE_URL not set in environment variables")
-        
-        # Log Firebase config status
-        if not all([self.firebase_config["apiKey"], self.firebase_config["databaseURL"]]):
-            logger.warning("Some Firebase credentials are missing. Only databaseURL is required for basic operations.")
     
     def _load_config(self, config_path: str = "config.json") -> Dict[str, Any]:
         """Load configuration from config.json."""

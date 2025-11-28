@@ -4,8 +4,9 @@ Consolidates chatbot, configuration, and email services into a unified backend.
 """
 import os
 import logging
-# FIX: Added 'request' to the import list to resolve NameError in legacy_chat route.
-from flask import Flask, jsonify, CORS, request
+from flask import Flask, jsonify, request
+from flask_cors import CORS
+
 import sys
 import os
 
@@ -148,6 +149,6 @@ def create_app():
 app = create_app()
 
 if __name__ == '__main__':
-    port = int(os.getenv('PORT', 8080))
+    port = 8080
     logger.info(f"Starting Healix Backend on port {port}")
     app.run(host='0.0.0.0', port=port, debug=False)
